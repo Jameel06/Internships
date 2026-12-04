@@ -2,10 +2,10 @@
 
 # 🧪 Kodbud — Data Science & AI Internship
 
-**8 projects · Python · Streamlit · Machine Learning · LLM applications**
+**8 projects · React · TypeScript · Machine Learning · LLM applications**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 ![Groq](https://img.shields.io/badge/Groq-LLM-f55036?style=flat-square)
 
@@ -16,9 +16,10 @@
 ## 📖 Overview
 
 During this internship I worked through a progression of data-science tasks, starting
-with exploratory analysis and simple dashboards, moving into classical machine
-learning, and finishing with LLM-powered assistants. Each task lives in its own
-folder with the code, data and a README.
+with exploratory analysis and dashboards, moving into classical machine learning,
+and finishing with LLM-powered assistants. Each task lives in its own folder with
+the source, data and a README. The delivered versions are standalone web apps that
+can be deployed independently on Vercel.
 
 ## 🗺 The path through the internship
 
@@ -36,28 +37,30 @@ folder with the code, data and a README.
 ## 🧰 Skills practised
 
 - **Data handling** — pandas loading, cleaning, de-duplication, missing values, type conversion
-- **Visualisation** — matplotlib, seaborn, interactive Streamlit charts
+- **Visualisation** — Recharts and responsive interactive dashboards
 - **Classical ML** — TF-IDF, Logistic Regression, Naive Bayes, Linear Regression, train/test splits
 - **LLM engineering** — Groq API, prompt design, context handling, speech-to-text and text-to-speech
 - **Product thinking** — every task shipped as a usable web app, not just a notebook
 
-## ▶️ Running any app
+## ▶️ Running any app locally
 
 ```bash
-cd <project-folder>
-pip install -r requirements.txt
-streamlit run app.py
+cd <project-folder>/web
+npm install
+npm run dev
 ```
 
-The LLM projects (04, 05) additionally need a `.env` file with a Groq key:
+The LLM projects (04, 05) additionally need a Groq key:
 
 ```env
-GROQ_API_KEY=your_key_here
+GROQ_API_KEY=your_key_here npm run dev
 ```
 
 ## 📌 Notes
 
 - Datasets are included where they are small enough to keep the project reproducible.
+- Projects 01–08 are structured as separate Vercel deployments; each README lists
+  its Root Directory and build settings.
 - The models here are teaching builds: clear, small and explainable rather than tuned
   for production accuracy.
 - `notes/` folders hold the learning notes written during the internship.

@@ -7,7 +7,7 @@
 [![Kodbud](https://img.shields.io/badge/Kodbud-Data%20Science%20%26%20AI-0f766e?style=flat-square)](#-kodbud--data-science--ai)
 [![Maincrafts](https://img.shields.io/badge/Maincrafts-Data%20Analytics%20%26%20BI-1d4ed8?style=flat-square)](#-maincrafts--data-analytics--bi)
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-apps-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Vercel](https://img.shields.io/badge/Vercel-web%20apps-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
 [![Power BI](https://img.shields.io/badge/Power%20BI-dashboards-F2C811?style=flat-square&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
 
 </div>
@@ -18,30 +18,30 @@
 
 This repository collects the work I completed during two internships, organised by
 programme and then by task. Every project folder is self-contained: source code,
-data, requirements and its own README with what it does and how to run it.
+data and its own README with what it does and how to run or deploy it.
 
 | Programme | Focus | Period | Projects |
 | :--- | :--- | :--- | :---: |
-| **Kodbud** | Data Science & AI — Python, Streamlit, machine learning, LLM apps | Mar – Apr 2026 | 8 |
+| **Kodbud** | Data Science & AI — React, TypeScript, machine learning, LLM apps | Mar – Apr 2026 | 8 |
 | **Maincrafts** | Data Analytics & Business Intelligence — Excel, SQL, Power BI | Apr 2026 | 2 |
 
 ---
 
 ## 🧪 Kodbud — Data Science & AI
 
-Eight Streamlit / Python builds, from classic ML models to LLM-powered assistants.
+Eight standalone web builds, from classic ML models to LLM-powered assistants.
 **[Browse the programme →](kodbud/)**
 
 | # | Project | What it does | Stack |
 | :-: | :--- | :--- | :--- |
-| 01 | [Stock Price Predictor](kodbud/01-stock-price-predictor/) | Forecasts a stock's closing price 10 days ahead from 10 years of history | Streamlit · scikit-learn · yfinance |
-| 02 | [Financial Sentiment Analyzer](kodbud/02-financial-sentiment-analyzer/) | Classifies financial news as bullish or bearish with a confidence score | TF-IDF · Logistic Regression |
-| 03 | [Spam Message Classifier](kodbud/03-spam-message-classifier/) | Detects spam SMS with a confidence score and an "uncertain" band | TF-IDF · Naive Bayes |
-| 04 | [FinBot — AI Finance Chatbot](kodbud/04-finbot-ai-chatbot/) | Finance Q&A chatbot with live stock prices in Indian market context | Groq LLM · yfinance |
-| 05 | [FinChat — Voice Assistant](kodbud/05-finchat-voice-assistant/) | Talk to a finance assistant and hear the answers spoken back | Groq · SpeechRecognition · gTTS |
-| 06 | [Finance Dashboard](kodbud/06-finance-dashboard/) | Year-at-a-glance revenue, profit, satisfaction and headcount dashboard | Streamlit · pandas · seaborn |
-| 07 | [Business Performance Dashboard](kodbud/07-business-performance-dashboard/) | Region and category performance with KPIs, correlations and insights | Streamlit · pandas · seaborn |
-| 08 | [Sales Performance Dashboard](kodbud/08-sales-performance-dashboard/) | 10M+ in sales analysed by month, country and product line | Streamlit · pandas · matplotlib |
+| 01 | [Stock Price Predictor](kodbud/01-stock-price-predictor/) | Forecasts a stock's closing price 10 days ahead from 10 years of history | React · TypeScript · Vercel Function |
+| 02 | [Financial Sentiment Analyzer](kodbud/02-financial-sentiment-analyzer/) | Classifies financial news as bullish or bearish with an explainable score | React · TypeScript |
+| 03 | [Spam Message Classifier](kodbud/03-spam-message-classifier/) | Detects spam SMS with a confidence score and an "uncertain" band | React · Naive Bayes |
+| 04 | [FinBot — AI Finance Chatbot](kodbud/04-finbot-ai-chatbot/) | Finance Q&A chatbot with live stock prices in Indian market context | React · Groq · Vercel Function |
+| 05 | [FinChat — Voice Assistant](kodbud/05-finchat-voice-assistant/) | Talk to a finance assistant and hear the answers spoken back | React · Web Speech API · Groq |
+| 06 | [Finance Dashboard](kodbud/06-finance-dashboard/) | Year-at-a-glance revenue, profit, satisfaction and headcount dashboard | React · Recharts · CSV |
+| 07 | [Business Performance Dashboard](kodbud/07-business-performance-dashboard/) | Region and category performance with KPIs, filters and insights | React · Recharts · CSV |
+| 08 | [Sales Performance Dashboard](kodbud/08-sales-performance-dashboard/) | 10M+ in sales analysed by month, country and product line | React · Recharts · CSV |
 
 ## 📊 Maincrafts — Data Analytics & BI
 
@@ -81,20 +81,24 @@ from a `.env` file; no secrets are committed.
 
 ---
 
-## ▶️ Running a Kodbud app
+## ▶️ Running a Kodbud app locally
 
 ```bash
-cd kodbud/<project-folder>
-pip install -r requirements.txt
-streamlit run app.py
+cd kodbud/<project-folder>/web
+npm install
+npm run dev
 ```
 
 Apps that call an LLM also need a free [Groq API key](https://console.groq.com/keys)
-in a `.env` file:
+as a local environment variable or a Vercel Project Environment Variable:
 
 ```env
-GROQ_API_KEY=your_key_here
+GROQ_API_KEY=your_key_here npm run dev
 ```
+
+Each Kodbud project has its own Vercel deployment. Dashboard projects 06–08 require
+no environment variables; their CSV data is bundled as static assets. Projects 04–05
+require `GROQ_API_KEY` in Vercel.
 
 ## ▶️ Opening a Maincrafts task
 
