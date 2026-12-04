@@ -65,20 +65,19 @@ own observations — so the reader does not have to do the arithmetic.
 │   └── company_finance_data.csv   # source data
 ├── notes/
 │   └── internship-task-notes.docx
-├── web/
-│   ├── public/data/company.csv    # served copy
-│   ├── src/
-│   │   ├── App.tsx                # dashboard, period switch, insights
-│   │   ├── csv.ts                 # quote-aware CSV parser
-│   │   └── styles.css
-│   └── package.json
+├── public/data/company.csv        # served copy
+├── src/
+│   ├── App.tsx                    # dashboard, period switch, insights
+│   ├── csv.ts                     # quote-aware CSV parser
+│   └── styles.css
+├── package.json
+├── vercel.json
 └── README.md
 ```
 
 ## Run locally
 
 ```bash
-cd web
 npm install
 npm run dev
 ```
@@ -91,7 +90,7 @@ npm run build      # production build → dist/
 
 | Setting | Value |
 | :--- | :--- |
-| **Root Directory** | `kodbud/06-finance-dashboard/web` |
+| **Root Directory** | `kodbud/06-finance-dashboard` |
 | **Framework** | Vite |
 | **Build command** | `npm run build` |
 | **Output directory** | `dist` |
