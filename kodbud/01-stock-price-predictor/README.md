@@ -10,6 +10,8 @@ and a 10-session forecast you can inspect — no black box.
 
 > Kodbud Data Science & AI Internship · Task 01 · rebuilt for the web
 
+**Live app:** [Open Signal ↗](https://stockpricepredictor.vercel.app/)
+
 ---
 
 ## What it does

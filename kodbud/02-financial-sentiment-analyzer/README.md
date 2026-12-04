@@ -10,6 +10,8 @@ with every word that moved the score shown on screen.
 
 > Kodbud Data Science & AI Internship · Task 02 · rebuilt for the web
 
+**Live app:** [Open Tone ↗](https://financialsentimentanalyzer.vercel.app/)
+
 ---
 
 ## Overview

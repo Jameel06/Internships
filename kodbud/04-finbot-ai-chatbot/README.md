@@ -10,6 +10,8 @@ A finance chatbot for Indian users: SIP, mutual funds, tax, budgeting — plus a
 
 > Kodbud Data Science & AI Internship · Task 04 · rebuilt for the web
 
+**Live app:** [Open FinBot ↗](https://finbotaichatbot.vercel.app/)
+
 ---
 
 ## Overview

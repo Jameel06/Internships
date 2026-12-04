@@ -23,16 +23,16 @@ can be deployed independently on Vercel.
 
 ## 🗺 The path through the internship
 
-| # | Project | Theme | Key idea |
-| :-: | :--- | :--- | :--- |
-| 01 | [Stock Price Predictor](01-stock-price-predictor/) | Regression | Predict tomorrow's price from history with Linear Regression |
-| 02 | [Financial Sentiment Analyzer](02-financial-sentiment-analyzer/) | NLP | Turn news text into bullish / bearish signals with TF-IDF |
-| 03 | [Spam Message Classifier](03-spam-message-classifier/) | NLP | Classify 5,572 SMS as spam or ham with a confidence band |
-| 04 | [FinBot — AI Finance Chatbot](04-finbot-ai-chatbot/) | LLM | Chat about personal finance with live stock quotes |
-| 05 | [FinChat — Voice Assistant](05-finchat-voice-assistant/) | LLM + voice | Speak a question, hear the answer read aloud |
-| 06 | [Finance Dashboard](06-finance-dashboard/) | Analytics | Company KPIs and trends across 12 months |
-| 07 | [Business Performance Dashboard](07-business-performance-dashboard/) | Analytics | 968 rows of regional business data, distilled into insights |
-| 08 | [Sales Performance Dashboard](08-sales-performance-dashboard/) | Analytics | 2,823 orders and 10M+ in sales, explored interactively |
+| # | Project | Live app | Theme | Key idea |
+| :-: | :--- | :---: | :--- | :--- |
+| 01 | [Stock Price Predictor](01-stock-price-predictor/) | [Open ↗](https://stockpricepredictor.vercel.app/) | Regression | Predict tomorrow's price from history with Linear Regression |
+| 02 | [Financial Sentiment Analyzer](02-financial-sentiment-analyzer/) | [Open ↗](https://financialsentimentanalyzer.vercel.app/) | NLP | Turn news text into bullish / bearish signals with TF-IDF |
+| 03 | [Spam Message Classifier](03-spam-message-classifier/) | [Open ↗](https://spammessageclassifier.vercel.app/) | NLP | Classify 5,572 SMS as spam or ham with a confidence band |
+| 04 | [FinBot — AI Finance Chatbot](04-finbot-ai-chatbot/) | [Open ↗](https://finbotaichatbot.vercel.app/) | LLM | Chat about personal finance with live stock quotes |
+| 05 | [FinChat — Voice Assistant](05-finchat-voice-assistant/) | [Open ↗](https://finchat-voice-assistant.vercel.app/) | LLM + voice | Speak a question, hear the answer read aloud |
+| 06 | [Finance Dashboard](06-finance-dashboard/) | [Open ↗](https://finance-dashboard-sable-six.vercel.app/) | Analytics | Company KPIs and trends across 12 months |
+| 07 | [Business Performance Dashboard](07-business-performance-dashboard/) | [Open ↗](https://businessperformancedashboard-ten.vercel.app/) | Analytics | 968 rows of regional business data, distilled into insights |
+| 08 | [Sales Performance Dashboard](08-sales-performance-dashboard/) | [Open ↗](https://salesperformancedashboard.vercel.app/) | Analytics | 2,823 orders and 10M+ in sales, explored interactively |
 
 ## 🧰 Skills practised
 

@@ -10,6 +10,8 @@ customer satisfaction — as an interactive dashboard with computed insights.
 
 > Kodbud Data Science & AI Internship · Task 06 · rebuilt for the web
 
+**Live app:** [Open Ledger ↗](https://finance-dashboard-sable-six.vercel.app/)
+
 ---
 
 ## Overview

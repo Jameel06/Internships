@@ -11,6 +11,8 @@ slice — no server, no spreadsheet formulas.
 
 > Kodbud Data Science & AI Internship · Task 07 · rebuilt for the web
 
+**Live app:** [Open Pulse ↗](https://businessperformancedashboard-ten.vercel.app/)
+
 ---
 
 ## Overview

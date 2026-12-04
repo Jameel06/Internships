@@ -10,6 +10,8 @@ message, get a spam probability, and see which words pushed the decision.
 
 > Kodbud Data Science & AI Internship · Task 03 · rebuilt for the web
 
+**Live app:** [Open Sift ↗](https://spammessageclassifier.vercel.app/)
+
 ---
 
 ## Overview

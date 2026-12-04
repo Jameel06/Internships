@@ -32,16 +32,16 @@ data and its own README with what it does and how to run or deploy it.
 Eight standalone web builds, from classic ML models to LLM-powered assistants.
 **[Browse the programme →](kodbud/)**
 
-| # | Project | What it does | Stack |
-| :-: | :--- | :--- | :--- |
-| 01 | [Stock Price Predictor](kodbud/01-stock-price-predictor/) | Forecasts a stock's closing price 10 days ahead from 10 years of history | React · TypeScript · Vercel Function |
-| 02 | [Financial Sentiment Analyzer](kodbud/02-financial-sentiment-analyzer/) | Classifies financial news as bullish or bearish with an explainable score | React · TypeScript |
-| 03 | [Spam Message Classifier](kodbud/03-spam-message-classifier/) | Detects spam SMS with a confidence score and an "uncertain" band | React · Naive Bayes |
-| 04 | [FinBot — AI Finance Chatbot](kodbud/04-finbot-ai-chatbot/) | Finance Q&A chatbot with live stock prices in Indian market context | React · Groq · Vercel Function |
-| 05 | [FinChat — Voice Assistant](kodbud/05-finchat-voice-assistant/) | Talk to a finance assistant and hear the answers spoken back | React · Web Speech API · Groq |
-| 06 | [Finance Dashboard](kodbud/06-finance-dashboard/) | Year-at-a-glance revenue, profit, satisfaction and headcount dashboard | React · Recharts · CSV |
-| 07 | [Business Performance Dashboard](kodbud/07-business-performance-dashboard/) | Region and category performance with KPIs, filters and insights | React · Recharts · CSV |
-| 08 | [Sales Performance Dashboard](kodbud/08-sales-performance-dashboard/) | 10M+ in sales analysed by month, country and product line | React · Recharts · CSV |
+| # | Project | Live app | What it does | Stack |
+| :-: | :--- | :---: | :--- | :--- |
+| 01 | [Stock Price Predictor](kodbud/01-stock-price-predictor/) | [Open ↗](https://stockpricepredictor.vercel.app/) | Forecasts a stock's closing price 10 days ahead from 10 years of history | React · TypeScript · Vercel Function |
+| 02 | [Financial Sentiment Analyzer](kodbud/02-financial-sentiment-analyzer/) | [Open ↗](https://financialsentimentanalyzer.vercel.app/) | Classifies financial news as bullish or bearish with an explainable score | React · TypeScript |
+| 03 | [Spam Message Classifier](kodbud/03-spam-message-classifier/) | [Open ↗](https://spammessageclassifier.vercel.app/) | Detects spam SMS with a confidence score and an "uncertain" band | React · Naive Bayes |
+| 04 | [FinBot — AI Finance Chatbot](kodbud/04-finbot-ai-chatbot/) | [Open ↗](https://finbotaichatbot.vercel.app/) | Finance Q&A chatbot with live stock prices in Indian market context | React · Groq · Vercel Function |
+| 05 | [FinChat — Voice Assistant](kodbud/05-finchat-voice-assistant/) | [Open ↗](https://finchat-voice-assistant.vercel.app/) | Talk to a finance assistant and hear the answers spoken back | React · Web Speech API · Groq |
+| 06 | [Finance Dashboard](kodbud/06-finance-dashboard/) | [Open ↗](https://finance-dashboard-sable-six.vercel.app/) | Year-at-a-glance revenue, profit, satisfaction and headcount dashboard | React · Recharts · CSV |
+| 07 | [Business Performance Dashboard](kodbud/07-business-performance-dashboard/) | [Open ↗](https://businessperformancedashboard-ten.vercel.app/) | Region and category performance with KPIs, filters and insights | React · Recharts · CSV |
+| 08 | [Sales Performance Dashboard](kodbud/08-sales-performance-dashboard/) | [Open ↗](https://salesperformancedashboard.vercel.app/) | 10M+ in sales analysed by month, country and product line | React · Recharts · CSV |
 
 ## 📊 Maincrafts — Data Analytics & BI
 

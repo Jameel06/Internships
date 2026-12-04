@@ -10,6 +10,8 @@ hear the answer read back — with the same explanation on screen.
 
 > Kodbud Data Science & AI Internship · Task 05 · rebuilt for the web
 
+**Live app:** [Open FinChat ↗](https://finchat-voice-assistant.vercel.app/)
+
 ---
 
 ## Overview

@@ -10,6 +10,8 @@ filterable web dashboard.
 
 > Kodbud Data Science & AI Internship · Task 08 · rebuilt for the web
 
+**Live app:** [Open Compass ↗](https://salesperformancedashboard.vercel.app/)
+
 ---
 
 ## Overview
