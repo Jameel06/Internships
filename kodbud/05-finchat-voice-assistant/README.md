@@ -1,71 +1,106 @@
 # 🎙️ FinChat — Voice Finance Assistant
 
-A hands-free finance assistant: **speak** your question, get an answer in the chat
-and **hear it read aloud**.
+A speech-first finance tutor. Tap the mic, ask about SIP, P/E, tax or markets, and
+hear the answer read back — with the same explanation on screen.
 
-> Kodbud Data Science & AI Internship · Task 05 · April 2026
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Web Speech](https://img.shields.io/badge/Web%20Speech-API-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-Llama%203.1-f55036?style=flat-square)
+![Vercel](https://img.shields.io/badge/Vercel-deployed-000000?style=flat-square&logo=vercel&logoColor=white)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
-![Groq](https://img.shields.io/badge/Groq-LLM-f55036?style=flat-square)
+> Kodbud Data Science & AI Internship · Task 05 · rebuilt for the web
 
 ---
 
-## What it does
+## Overview
 
-1. **Record** — the browser microphone captures your question
-   (`audio-recorder-streamlit`).
-2. **Transcribe** — `SpeechRecognition` sends the audio to Google's speech API and
-   returns text.
-3. **Think** — the text goes to a Groq-hosted `llama-3.1-8b-instant` model with a
-   finance-expert system prompt.
-4. **Speak** — the reply is converted to MP3 with **gTTS** and played back
-   automatically, with a text transcript beside it.
+The Streamlit version recorded audio, sent it to Google's recogniser, called Groq,
+then generated an MP3 with gTTS. This rebuild removes the audio server entirely:
 
-Typing works too — voice is an extra input path, not a replacement.
+| Step | Old stack | Web version |
+| :--- | :--- | :--- |
+| Speech → text | `speech_recognition` + Google API | **Web Speech API** (`SpeechRecognition`) |
+| Answer | Groq Python SDK | Groq via a **Vercel function** |
+| Text → speech | gTTS + base64 MP3 | **SpeechSynthesis** (device voices) |
+
+That means no upload, no temp files, no audio quota — and the voice is instant.
 
 ## Features
 
-- Voice input with duplicate-recording protection (MD5 hash of the audio buffer)
-- Spoken replies generated on the fly, embedded as base64 audio
-- Chat history with both text and audio for every answer
-- Dark, custom-styled Streamlit interface
-- Graceful fallback if speech recognition fails ("Could not understand audio")
+- **Mic button** with live interim transcript; the final sentence is sent automatically
+- **Spoken replies** with a toggle, plus a “Speak” button on every answer
+- Status pill: ready / listening / thinking / speaking
+- Typing and keyboard input as a fallback
+- Short, listenable answers (system prompt limited to 2–4 sentences)
+- Six suggested questions, full transcript, clear conversation
+- Detects unsupported browsers and explains what to use instead
+- API key stays on the server; the client bundle has no secret
+
+## Voice pipeline
+
+```
+mic → SpeechRecognition (en-IN) → transcript
+    → POST /api/chat → Groq llama-3.1-8b-instant
+    → reply → rendered + SpeechSynthesisUtterance (en-IN)
+```
+
+Speech recognition works best in **Chrome or Edge**; speech output works in all
+modern browsers. On iOS, the first spoken reply may require a tap because of
+autoplay rules.
 
 ## Tech stack
 
-| Layer | Tool |
+| Layer | Choice |
 | :--- | :--- |
-| UI | Streamlit |
-| Speech → text | `SpeechRecognition` + Google Web Speech API |
-| Recording | `audio-recorder-streamlit` |
-| LLM | Groq — `llama-3.1-8b-instant` |
-| Text → speech | `gTTS` |
-| Audio utils | `pydub` |
+| UI | React 19 + TypeScript |
+| Build | Vite 8 |
+| Speech in | Web Speech API |
+| Speech out | SpeechSynthesis API |
+| LLM | Groq · `llama-3.1-8b-instant` |
+| Hosting | Vercel (static site + one function) |
 
-## Run it
+## Project structure
+
+```
+05-finchat-voice-assistant/
+├── web/
+│   ├── api/chat.js        # Vercel function wrapper
+│   ├── server/voice.js    # prompt + Groq call
+│   ├── src/
+│   │   ├── App.tsx        # recognition, synthesis, chat UI
+│   │   └── styles.css
+│   ├── vite.config.js     # dev server mirrors /api/chat
+│   └── package.json
+└── README.md
+```
+
+## Run locally
 
 ```bash
-pip install -r requirements.txt
+cd web
+npm install
+GROQ_API_KEY=gsk_your_key npm run dev
 ```
 
-`.env`:
-
-```env
-GROQ_API_KEY=your_groq_key_here
-```
+Microphone access needs `localhost` or HTTPS; `http://127.0.0.1` is treated as a
+secure context by Chrome.
 
 ```bash
-streamlit run app.py
+npm run build      # production build → dist/
 ```
 
-> The app needs microphone permission in the browser. Deployments such as Streamlit
-> Community Cloud support this over HTTPS.
+## Deploy on Vercel
 
-## Structure
-
-| File | Purpose |
+| Setting | Value |
 | :--- | :--- |
-| `app.py` | UI, recording, transcription, TTS playback |
-| `utils.py` | Groq client and the finance system prompt |
-| `runtime.txt` | Python version pin for deployment |
+| **Root Directory** | `kodbud/05-finchat-voice-assistant/web` |
+| **Framework** | Vite |
+| **Build command** | `npm run build` |
+| **Output directory** | `dist` |
+| **Environment variable** | `GROQ_API_KEY` = your Groq key |
+
+## ⚠️ Notes
+
+- Speech recognition sends audio to the browser vendor's service (Google on Chrome).
+  The transcript, not the audio, goes to our function.
+- Educational content only — not investment advice.
