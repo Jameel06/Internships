@@ -1,0 +1,63 @@
+<div align="center">
+
+# 🧪 Kodbud — Data Science & AI Internship
+
+**8 projects · Python · Streamlit · Machine Learning · LLM applications**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-LLM-f55036?style=flat-square)
+
+</div>
+
+---
+
+## 📖 Overview
+
+During this internship I worked through a progression of data-science tasks, starting
+with exploratory analysis and simple dashboards, moving into classical machine
+learning, and finishing with LLM-powered assistants. Each task lives in its own
+folder with the code, data and a README.
+
+## 🗺 The path through the internship
+
+| # | Project | Theme | Key idea |
+| :-: | :--- | :--- | :--- |
+| 01 | [Stock Price Predictor](01-stock-price-predictor/) | Regression | Predict tomorrow's price from history with Linear Regression |
+| 02 | [Financial Sentiment Analyzer](02-financial-sentiment-analyzer/) | NLP | Turn news text into bullish / bearish signals with TF-IDF |
+| 03 | [Spam Message Classifier](03-spam-message-classifier/) | NLP | Classify 5,572 SMS as spam or ham with a confidence band |
+| 04 | [FinBot — AI Finance Chatbot](04-finbot-ai-chatbot/) | LLM | Chat about personal finance with live stock quotes |
+| 05 | [FinChat — Voice Assistant](05-finchat-voice-assistant/) | LLM + voice | Speak a question, hear the answer read aloud |
+| 06 | [Finance Dashboard](06-finance-dashboard/) | Analytics | Company KPIs and trends across 12 months |
+| 07 | [Business Performance Dashboard](07-business-performance-dashboard/) | Analytics | 968 rows of regional business data, distilled into insights |
+| 08 | [Sales Performance Dashboard](08-sales-performance-dashboard/) | Analytics | 2,823 orders and 10M+ in sales, explored interactively |
+
+## 🧰 Skills practised
+
+- **Data handling** — pandas loading, cleaning, de-duplication, missing values, type conversion
+- **Visualisation** — matplotlib, seaborn, interactive Streamlit charts
+- **Classical ML** — TF-IDF, Logistic Regression, Naive Bayes, Linear Regression, train/test splits
+- **LLM engineering** — Groq API, prompt design, context handling, speech-to-text and text-to-speech
+- **Product thinking** — every task shipped as a usable web app, not just a notebook
+
+## ▶️ Running any app
+
+```bash
+cd <project-folder>
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The LLM projects (04, 05) additionally need a `.env` file with a Groq key:
+
+```env
+GROQ_API_KEY=your_key_here
+```
+
+## 📌 Notes
+
+- Datasets are included where they are small enough to keep the project reproducible.
+- The models here are teaching builds: clear, small and explainable rather than tuned
+  for production accuracy.
+- `notes/` folders hold the learning notes written during the internship.
