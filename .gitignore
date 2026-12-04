@@ -7,3 +7,9 @@ venv/
 .streamlit/secrets.toml
 .DS_Store
 Thumbs.db
+
+# web apps
+node_modules/
+dist/
+.vercel/
+.next/
