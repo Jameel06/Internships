@@ -24,7 +24,7 @@ price **10 days ahead** using Linear Regression.
 ## Features
 
 - Simple one-field interface — enter a symbol, press **Predict**
-- Forecast price in ₹ with two decimals
+- Forecast price in the stock's own currency, to two decimals
 - Historical close-price chart for context
 - Works with any Yahoo Finance symbol, including Indian NSE tickers
 

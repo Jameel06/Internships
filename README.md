@@ -52,7 +52,7 @@ and present it in Power BI.
 | # | Task | What it does | Tools |
 | :-: | :--- | :--- | :--- |
 | 01 | [Business Insights — Superstore](maincrafts/task-01-business-insights/) | Analyses 9,994 Superstore orders for regional, category and discount insights | Excel · SQL · Power BI |
-| 02 | [Sales Performance — PostgreSQL → Power BI](maincrafts/task-02-sales-performance/) | Normalises raw sales into SQL tables, joins them and builds a KPI dashboard (₹8M sales, 12.56% margin) | PostgreSQL · Excel · Power BI |
+| 02 | [Sales Performance — PostgreSQL → Power BI](maincrafts/task-02-sales-performance/) | Normalises raw sales into SQL tables, joins them and builds a KPI dashboard (8M sales, 12.56% margin) | PostgreSQL · Excel · Power BI |
 
 ---
 

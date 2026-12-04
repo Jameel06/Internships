@@ -9,8 +9,6 @@ and can pull **live stock prices** for Indian companies.
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 ![Groq](https://img.shields.io/badge/Groq-LLM-f55036?style=flat-square)
 
-**[🚀 Live demo](https://finbot-mohdjameel.streamlit.app/)**
-
 ---
 
 ## What it does

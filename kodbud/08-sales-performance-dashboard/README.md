@@ -1,6 +1,6 @@
 # 📊 Sales Performance Dashboard
 
-Explore 2,823 orders and **₹10M+ in sales** by month, country and product line —
+Explore 2,823 orders and **10M+ in sales** by month, country and product line —
 with KPIs, correlation analysis and a downloadable dataset.
 
 > Kodbud Data Science & AI Internship · Task 08 · April 2026
