@@ -1,73 +1,109 @@
-# 💰 FinBot — AI Finance Chatbot
+# 💰 FinBot — AI Finance Assistant
 
-An AI finance assistant that answers personal-finance questions in simple language
-and can pull **live stock prices** for Indian companies.
+A finance chatbot for Indian users: SIP, mutual funds, tax, budgeting — plus a
+**live NSE quote** path when you ask for a share price.
 
-> Kodbud Data Science & AI Internship · Task 04 · March 2026
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vercel](https://img.shields.io/badge/Vercel-Functions-000000?style=flat-square&logo=vercel&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-Llama%203.3-f55036?style=flat-square)
+![Yahoo Finance](https://img.shields.io/badge/Yahoo%20Finance-live%20quotes-6001D2?style=flat-square)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
-![Groq](https://img.shields.io/badge/Groq-LLM-f55036?style=flat-square)
+> Kodbud Data Science & AI Internship · Task 04 · rebuilt for the web
 
 ---
 
-## What it does
+## Overview
 
-- Answers questions about **mutual funds & SIPs**, budgeting, tax basics, PPF/NPS,
-  fixed deposits, insurance and stock-market concepts.
-- Uses an LLM (Groq · `llama-3.1-8b-instant`), so replies are generated rather than
-  matched from a rule table.
-- Detects questions about a stock and fetches the **current price** through
-  `yfinance` — TCS, Infosys, Reliance, HDFC Bank, ICICI and more.
-- Keeps conversation context, so follow-up questions work.
-- Always writes in an Indian context (₹, NSE/BSE, SEBI, RBI, GST) and adds an
-  investment disclaimer.
+The internship version was a Streamlit chat window calling Groq's Python SDK.
+This version keeps the behaviour but moves the secrets and network calls to a
+**Vercel serverless function**, so the browser never sees the API key.
 
-## How the live-price lookup works
+Two request types are handled by the same endpoint:
 
-`chatbot.py` keeps a map of company names to Yahoo Finance tickers:
+1. **Price query** — “TCS share price”, “Reliance rate”, “Nifty today”. The
+   function maps the company name to an NSE ticker, pulls a delayed quote from
+   Yahoo Finance, and answers with a price card. No LLM call, no hallucinated price.
+2. **Everything else** — the conversation is sent to Groq
+   (`llama-3.3-70b-versatile`) with a finance-only system prompt.
 
-```python
-STOCK_MAP = {"tcs": "TCS.NS", "reliance": "RELIANCE.NS", "hdfc": "HDFCBANK.NS", ...}
+## Features
+
+- Chat UI with streaming-style typing indicator and auto-scroll
+- 30+ Indian company → ticker mappings, including Nifty and Sensex
+- Live price card with day change, currency and exchange
+- Six suggested questions that work out of the box
+- Clear conversation, error bubbles, disabled state while waiting
+- Server-side key handling; the client bundle contains no secrets
+- Graceful “key not configured” message instead of a crash
+
+## Architecture
+
+```
+Browser (React)
+   │  POST /api/chat { messages }
+   ▼
+Vercel Function  api/chat.js
+   ├── detectTicker()  ──►  Yahoo Finance chart API  ──►  price card
+   └── otherwise       ──►  Groq chat completions    ──►  text reply
 ```
 
-When a message mentions one of them, the app fetches the latest quote and feeds it
-into the prompt as live context before the LLM answers.
+The function rejects non-POST requests, keeps only the last 12 messages and
+truncates each to 2,000 characters.
 
 ## Tech stack
 
-| Layer | Tool |
+| Layer | Choice |
 | :--- | :--- |
-| UI | Streamlit |
-| LLM | Groq API — `llama-3.1-8b-instant` |
-| Market data | Yahoo Finance (`yfinance`) |
-| Config | `python-dotenv` |
+| UI | React 19 + TypeScript |
+| Build | Vite 8 |
+| LLM | Groq · `llama-3.3-70b-versatile` |
+| Quotes | Yahoo Finance public chart endpoint |
+| Hosting | Vercel (static site + one function) |
 
-## Run it
+## Project structure
+
+```
+04-finbot-ai-chatbot/
+├── web/
+│   ├── api/chat.js          # Vercel function wrapper
+│   ├── server/finbot.js     # ticker detection, quote fetch, Groq call
+│   ├── src/
+│   │   ├── App.tsx          # chat UI, price card, suggestions
+│   │   └── styles.css
+│   ├── vite.config.js       # dev server mirrors /api/chat
+│   └── package.json
+└── README.md
+```
+
+## Run locally
 
 ```bash
-pip install -r requirements.txt
+cd web
+npm install
+GROQ_API_KEY=gsk_your_key npm run dev
 ```
 
-Create a `.env` file in this folder:
-
-```env
-GROQ_API_KEY=your_groq_key_here
-```
-
-Then:
+Without a key the price path still works; general questions return a clear
+“key not configured” message.
 
 ```bash
-streamlit run app.py
+npm run build      # production build → dist/
 ```
 
-## Configuration notes
+## Deploy on Vercel
 
-- The model is deliberately capped at short answers for a chat-style flow.
-- If the key is missing the app cannot answer — there is no offline fallback.
-- `.env` is git-ignored; never commit real keys.
+| Setting | Value |
+| :--- | :--- |
+| **Root Directory** | `kodbud/04-finbot-ai-chatbot/web` |
+| **Framework** | Vite |
+| **Build command** | `npm run build` |
+| **Output directory** | `dist` |
+| **Environment variable** | `GROQ_API_KEY` = your Groq key |
+
+Get a key at [console.groq.com](https://console.groq.com). Add it under
+**Project → Settings → Environment Variables**, then redeploy.
 
 ## ⚠️ Disclaimer
 
-Built for educational purposes. It is **not** financial advice and should not be
-used to make investment decisions.
+Educational demo, not investment advice. Quotes are delayed and the model can be
+wrong; verify anything important.
